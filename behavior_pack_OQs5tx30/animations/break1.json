@@ -1,0 +1,18 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.break1": {
+      "animation_length": 20.0,
+      "loop": true,
+      "timeline": {
+        "4.0": "/execute as @s at @s anchored eyes positioned ^ ^-1 ^1 if block ~ ~ ~ dirt run setblock ~ ~ ~ air destroy",
+
+        "8.0": "/execute as @s at @s anchored eyes positioned ^ ^ ^1 if block ~ ~ ~ planks run setblock ~ ~ ~ air destroy",
+
+        "12.0": "/execute as @s at @s anchored eyes positioned ^ ^-1 ^2 if block ~ ~ ~ glass run setblock ~ ~ ~ air destroy",
+
+        "16.0": "/execute as @s at @s anchored eyes positioned ^ ^ ^2 if block ~ ~ ~ glass_pane run setblock ~ ~ ~ air destroy"
+      }
+    }
+  }
+}

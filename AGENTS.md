@@ -1,0 +1,70 @@
+# AGENTS.md — 项目开发记录
+
+> 约定：每次完成开发/修改工作后，把内容记录到本文件（追加到「开发记录」节）。
+> 若文件不存在，则新建并写入首条记录。
+
+## 项目信息
+
+- 项目名：100天（空白附加包）
+- 命名空间：`hypercubezbd`
+- 行为包：`behavior_pack_OQs5tx30`
+- 资源包：`resource_pack_yEArt956`
+- 游戏类型：基岩版 AddOn（C++ AddOn 工程）
+
+## 开发记录
+
+### 2026-06-13 — 初始化开发记录
+
+- 新建 `AGENTS.md`，确立「每次开发记录写入本文件，不存在则新建」的约定。
+- 登记项目基本信息（命名空间、行为包/资源包目录、项目名）。
+- 当前为空白附加包，尚未添加业务逻辑，后续开发从零开始。
+
+### 2026-06-13 — 僵尸样式精简为前 5 套
+
+- 需求：僵尸样式只保留前 5 个（default ~ default4），删除其余 7 套（default5 ~ default11）。
+- 修改文件：
+  - `resource_pack_yEArt956/entity/zombie.entity.json`：移除 default5~default11 及 eye_default5~eye_default11 贴图引用，随机皮肤范围改为 `Math.random(0,5)`。
+  - `resource_pack_yEArt956/entity/zombie.corpse.json`：移除 default5~default11 引用，随机范围同样改为 `Math.random(0,5)`。
+  - `resource_pack_yEArt956/render_controllers/zombie_default.render_controllers.json`：`Array.Xskins` 与 `Array.XeyeSkins` 各裁剪为前 5 项。
+- 删除贴图文件 28 个：zombie5~zombie11 的 `.png` / `_eye.png` / `_mer.png` / `.texture_set.json`。
+- 验证：3 个 JSON 解析通过，全工程无 zombie5~11 / default5~11 / Math.random(0,12) 残留引用。
+
+### 2026-06-13 — 僵尸生成密度与行为分析（只读分析，未改代码）
+
+- 分析来源：`spawn_rules/zombie.json`、`entities/zombie.json`、`HyperCubeZombie100daysScripts/ZombieAI.py`。
+- 生成密度三层机制：
+  1. 原版规则：亮度 0~7、权重 60、地表密度上限 24、群体 2~4。
+  2. 脚本压力生成（每 30 秒/每位玩家）：夜晚 1~5 天 1 只 → 96~99 天 10 只 → 100 天 14 只；白天 11 天前为 0，100 天达 12 只；生成半径 26→30→34。
+  3. 特殊事件：血月（day%8==0，4 天起）每玩家 4 只；81~85 天 18:00~18:30 每玩家 12 只；100 天 12:00~13:20 每玩家 18+2坦克+1召唤师+1巨人；僵尸受击 45%/95% 概率呼叫 32/48 格同伴连锁增密。
+- 行为按天解锁：血量 20→40、速度 I~V；6 天夜晚感知（128 格）、11 天奔跑、16 天破门、21 天感染、26 天坦克、31 天破墙（软方块）、36 天攀爬、38 天搭圆石塔追高处玩家、41 天哨兵警报、46 天爆裂者、56 天破石墙、61 天吐痰者、66 天自由搭方块、71 天精英、76 天 35% 免日光、86 天拆基地、91 天特殊角色、96 天全员感染+全员免日光、100 天最终尸潮。
+- 昼夜差异：夜晚 128 格无视视线索敌；白天 32 格且须可见；76 天前白天燃烧。
+
+### 2026-06-13 — 前 3 天不生成僵尸
+
+- 需求：改为第 1~3 天不生成任何僵尸。
+- 修改文件：`behavior_pack_OQs5tx30/HyperCubeZombie100daysScripts/ZombieAI.py`，共 4 处：
+  - 新增全局标志 `_no_spawn_spawnrule_off = False`。
+  - `update_stage_spawn_pressure`：第 1~3 天执行 `gamerule doMobSpawning false` 并跳过所有生成（含固定尸潮判断），第 4 天起自动恢复 `doMobSpawning true`。
+  - `get_pressure_spawn_count`：夜晚分支最前加 `if day <= 3: return 0`（白天分支 day<11 本就返回 0）。
+  - `stop_zombie_ai`：卸载时若标志置位则恢复 `doMobSpawning true` 并重置标志。
+- 生效范围：前 3 天脚本压力生成与原版规则刷怪全部暂停（doMobSpawning 会同时暂停其它生物的规则刷怪，第 4 天自动恢复原状）；血月（4 天起）、固定尸潮（81+/100 天）天然不在前 3 天。
+- 验证：Python 内存编译通过（py_compile 因 __pycache__ 写权限改用 compile() 验证）。
+
+### 2026-06-13 — 调整：前三天晚上少量生成僵尸
+
+- 需求调整：前 3 天白天零僵尸，晚上只生成少量僵尸（替代上一条"前 3 天完全不生成"）。
+- 修改文件：`behavior_pack_OQs5tx30/HyperCubeZombie100daysScripts/ZombieAI.py`，共 2 处：
+  - `update_stage_spawn_pressure`：前 3 天仍执行 `gamerule doMobSpawning false` 压住原版规则刷怪（保证"少量"精确、不出现成群僵尸），但不再提前 return，正常走脚本压力生成。
+  - `get_pressure_spawn_count`：夜晚分支 `if day <= 3: return 1`（前 3 天每晚 30 秒 1 只，与 4~5 天节奏一致）；白天分支 day<11 返回 0，前 3 天白天不生成。
+- 生效结果：第 1~3 天白天零僵尸；夜晚每 30 秒每位玩家刷 1 只（半径 26 格）；第 4 天起恢复原状（原版刷怪 + 原压力表）。
+- 验证：Python 内存编译通过。
+
+### 2026-06-13 — 调整：前三天夜晚生成间隔改为 90 秒
+
+- 需求调整：前 3 天夜晚少量僵尸的生成间隔由每 30 秒改为每 90 秒 1 只。
+- 修改文件：`behavior_pack_OQs5tx30/HyperCubeZombie100daysScripts/ZombieAI.py`，共 3 处：
+  - `start_zombie_ai`：新增 90 秒重复定时器 `update_early_night_spawn`。
+  - 新增函数 `update_early_night_spawn`：仅在第 1~3 天且为夜晚（12000~23000）时，为每位玩家生成 1 只僵尸（半径 26 格）。
+  - `get_pressure_spawn_count`：前 3 天夜晚改回 `return 0`，由 90 秒定时器单独接管，避免主 30 秒定时器重复刷。
+- 生效结果：第 1~3 天白天零僵尸；夜晚每 90 秒每位玩家 1 只；第 4 天起主 30 秒压力表恢复原状。
+- 验证：Python 内存编译通过。

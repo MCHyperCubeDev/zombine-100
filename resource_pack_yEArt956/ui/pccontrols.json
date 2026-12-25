@@ -1,0 +1,729 @@
+{
+    "days_remain": {
+        "type": "screen",
+        "controls": [
+            {
+                "days_yws": {
+                    "type": "image",
+                    "anchor_from": "top_right",
+                    "anchor_to": "top_right",
+                    "offset": [
+                        10.0,
+                        9.0
+                    ],
+                    "size": [
+                        100,
+                        27
+                    ],
+                    "layer": 2,
+                    "visible": false,
+                    "texture": "textures/hud/yws",
+                    "controls": [
+                        {
+                            "days": {
+                                "type": "image",
+                                "anchor_from": "top_right",
+                                "anchor_to": "top_right",
+                                "offset": [
+                                    -28.0,
+                                    4.0
+                                ],
+                                "size": [
+                                    46.0,
+                                    18.0
+                                ],
+                                "layer": 1,
+                                "texture": "textures/hud/0"
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "days_lws": {
+                    "type": "image",
+                    "anchor_from": "top_right",
+                    "anchor_to": "top_right",
+                    "offset": [
+                        10.0,
+                        9.0
+                    ],
+                    "size": [
+                        100,
+                        27
+                    ],
+                    "layer": 2,
+                    "visible": false,
+                    "texture": "textures/hud/sws",
+                    "controls": [
+                        {
+                            "shiweishu": {
+                                "type": "image",
+                                "anchor_from": "top_right",
+                                "anchor_to": "top_right",
+                                "offset": [
+                                    -51.0,
+                                    1.0
+                                ],
+                                "size": [
+                                    15.0,
+                                    18.0
+                                ],
+                                "layer": 1,
+                                "texture": "textures/hud/0"
+                            }
+                        },
+                        {
+                            "geweishu": {
+                                "type": "image",
+                                "anchor_from": "top_right",
+                                "anchor_to": "top_right",
+                                "offset": [
+                                    -38.0,
+                                    2.0
+                                ],
+                                "size": [
+                                    16.0,
+                                    19.0
+                                ],
+                                "layer": 1,
+                                "texture": "textures/hud/0"
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "days_sws": {
+                    "type": "image",
+                    "anchor_from": "top_right",
+                    "anchor_to": "top_right",
+                    "offset": [
+                        10.0,
+                        8.0
+                    ],
+                    "size": [
+                        101,
+                        28
+                    ],
+                    "layer": 2,
+                    "texture": "textures/hud/sws",
+                    "controls": [
+                        {
+                            "image": {
+                                "type": "image",
+                                "anchor_from": "top_right",
+                                "anchor_to": "top_right",
+                                "offset": [
+                                    -30.0,
+                                    2.0
+                                ],
+                                "size": [
+                                    46.0,
+                                    18.0
+                                ],
+                                "layer": 1,
+                                "visible": false,
+                                "texture": "textures/hud/100"
+                            }
+                        },
+                        {
+                            "baiweishu": {
+                                "type": "image",
+                                "anchor_from": "top_right",
+                                "anchor_to": "top_right",
+                                "offset": [
+                                    -58.0,
+                                    2.0
+                                ],
+                                "size": [
+                                    12.0,
+                                    16.0
+                                ],
+                                "layer": 1,
+                                "texture": "textures/hud/0"
+                            }
+                        },
+                        {
+                            "shiweishu": {
+                                "type": "image",
+                                "anchor_from": "top_right",
+                                "anchor_to": "top_right",
+                                "offset": [
+                                    -47.0,
+                                    3.0
+                                ],
+                                "size": [
+                                    14.0,
+                                    16.0
+                                ],
+                                "layer": 1,
+                                "texture": "textures/hud/0"
+                            }
+                        },
+                        {
+                            "geweishu": {
+                                "type": "image",
+                                "anchor_from": "top_right",
+                                "anchor_to": "top_right",
+                                "offset": [
+                                    -37.0,
+                                    4.0
+                                ],
+                                "size": [
+                                    13.0,
+                                    17.0
+                                ],
+                                "layer": 1,
+                                "texture": "textures/hud/0"
+                            }
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "general_panel": {
+        "type": "stack_panel",
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "size": [
+            "100%+100px",
+            "100%+100px"
+        ],
+        "layer": 1,
+        "orientation": "horizontal",
+        "controls": [
+            {
+                "scrollview1(0)@pccontrols.scrollview1": {
+                    "offset": [
+                        98,
+                        111
+                    ],
+                    "size": [
+                        "33%+-3px",
+                        "default"
+                    ]
+                }
+            },
+            {
+                "scrollview2(0)@pccontrols.scrollview2": {
+                    "size": [
+                        "60%+-8px",
+                        "100%+0px"
+                    ]
+                }
+            }
+        ]
+    },
+    "mylabel": {
+        "type": "label",
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "font_type": "default",
+        "text": "\t学号，姓名必须写在指定位置。\n\t答题内容必须写在答题纸上，写在试卷或其他纸张上，成绩无效。\n\t作答时，题目不必重抄，只需写清题号。\n\n一、单项选择题：\n1-5  ADABC\n6-10  BCCCB\n二、多项选择题：\n11.ABCD    12.BD    13.BC    14.AC    15.ABCD     16.ABC    17.ABCD    18.AC    19.ABCD \n20.ABC\n三、程序设计题：\n21、程序代码如下\n#1\na=eval(input(\"请输入数值：\"))\nb=eval(input(\"请输入数值：\"))\nc=a+b\nprint(c)\n#2\na=eval(input(\"请输入数值：\"))\nb=eval(input(\"请输入数值：\"))\nd=a-b\nprint(d)\n#3\na=eval(input(\"请输入数值：\"))\nb=eval(input(\"请输入数值：\"))\nd=a*b\nprint(d)\n#4\na=eval(input(\"请输入数值：\"))\nb=eval(input(\"请输入数值：\"))\nf=a/b\nprint(f)\n",
+        "controls": [
+            {
+                "panel": {
+                    "type": "panel",
+                    "offset": [
+                        16.0,
+                        14.0
+                    ],
+                    "size": [
+                        100,
+                        100
+                    ],
+                    "layer": 1,
+                    "controls": [
+                        {
+                            "image": {
+                                "type": "image",
+                                "size": [
+                                    100,
+                                    100
+                                ],
+                                "layer": 1,
+                                "texture": "textures/hud/18"
+                            }
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "namespace": "pccontrols",
+    "screen": {
+        "type": "screen",
+        "controls": [
+            {
+                "simple_window@pccontrols.simplewindow": {
+                    "$WindowContentArea": "pccontrols.scrollview2",
+                    "$window_title": "进度"
+                }
+            }
+        ]
+    },
+    "scrollview1@common.scrolling_panel": {
+        "$background_nine_slice_buttom": 0,
+        "$background_nine_slice_left": 0,
+        "$background_nine_slice_right": 0,
+        "$background_nine_slice_top": 0,
+        "$background_nineslice_size": [
+            0,
+            0,
+            0,
+            0
+        ],
+        "$box_nine_slice_buttom": 0,
+        "$box_nine_slice_left": 0,
+        "$box_nine_slice_right": 0,
+        "$box_nine_slice_top": 0,
+        "$box_nineslice_size": [
+            0,
+            0,
+            0,
+            0
+        ],
+        "$is_background_nine_slice": false,
+        "$is_box_nine_slice": false,
+        "$is_track_nine_slice": false,
+        "$scroll_background_image_control": "netease_editor_template_namespace.scroll_background_image",
+        "$scroll_background_texture": "",
+        "$scroll_box_mouse_image_control": "netease_editor_template_namespace.scroll_box_image",
+        "$scroll_box_texture": "textures/ui/newTouchScrollBox",
+        "$scroll_box_touch_image_control": "netease_editor_template_namespace.scroll_box_image",
+        "$scroll_track_image_control": "netease_editor_template_namespace.scroll_track_image",
+        "$scroll_track_texture": "textures/ui/ScrollRail",
+        "$scrolling_content": "pccontrols.selector",
+        "$show_background": true,
+        "$track_nine_slice_buttom": 0,
+        "$track_nine_slice_left": 0,
+        "$track_nine_slice_right": 0,
+        "$track_nine_slice_top": 0,
+        "$track_nineslice_size": [
+            0,
+            0,
+            0,
+            0
+        ],
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "layer": 9,
+        "size": [
+            "40%+0px",
+            "default"
+        ]
+    },
+    "scrollview2@common.scrolling_panel": {
+        "$background_nine_slice_buttom": 0,
+        "$background_nine_slice_left": 0,
+        "$background_nine_slice_right": 0,
+        "$background_nine_slice_top": 0,
+        "$background_nineslice_size": [
+            0,
+            0,
+            0,
+            0
+        ],
+        "$box_nine_slice_buttom": 0,
+        "$box_nine_slice_left": 0,
+        "$box_nine_slice_right": 0,
+        "$box_nine_slice_top": 0,
+        "$box_nineslice_size": [
+            0,
+            0,
+            0,
+            0
+        ],
+        "$is_background_nine_slice": false,
+        "$is_box_nine_slice": false,
+        "$is_track_nine_slice": false,
+        "$scroll_background_image_control": "netease_editor_template_namespace.scroll_background_image",
+        "$scroll_background_texture": "",
+        "$scroll_box_mouse_image_control": "netease_editor_template_namespace.scroll_box_image",
+        "$scroll_box_texture": "textures/ui/newTouchScrollBox",
+        "$scroll_box_touch_image_control": "netease_editor_template_namespace.scroll_box_image",
+        "$scroll_track_image_control": "netease_editor_template_namespace.scroll_track_image",
+        "$scroll_track_texture": "textures/ui/ScrollRail",
+        "$scrolling_content": "netease_editor_template_namespace.image",
+        "$show_background": true,
+        "$track_nine_slice_buttom": 0,
+        "$track_nine_slice_left": 0,
+        "$track_nine_slice_right": 0,
+        "$track_nine_slice_top": 0,
+        "$track_nineslice_size": [
+            0,
+            0,
+            0,
+            0
+        ],
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "layer": 9,
+        "size": [
+            "60%+0px",
+            "100%+0px"
+        ]
+    },
+    "section_toggle_base@common_toggles.light_ui_toggle": {
+        "$button_size_override": [
+            "100%",
+            "100% + 1px"
+        ],
+        "$button_text": "设置一",
+        "$button_type_panel": "settings_common.toggle_button_control",
+        "$glyph_anchor_to": "center",
+        "$glyph_offset": [
+            18,
+            0
+        ],
+        "$glyph_size": [
+            16,
+            16
+        ],
+        "$glyph_texture": "textures/ui/dressing_room_customization",
+        "$image_offset": [
+            0,
+            0
+        ],
+        "$radio_toggle_group": true,
+        "$toggle_group_default_selected": "$default_selector_toggle_index",
+        "$toggle_name": "navigation_tab",
+        "$toggle_on_hover_binding_name": "#toggle_on_hover",
+        "$toggle_on_hover_binding_type": "global",
+        "$toggle_tab_focus_binding_name": "#navigation_tab_focus_precedence",
+        "$toggle_tab_focus_binding_type": "global",
+        "$toggle_tts_name": "accessibility.tab.tts.title",
+        "$toggle_tts_toggle_off_text": "accessibility.state.unselected",
+        "$toggle_tts_toggle_on_text": "accessibility.state.selected",
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "size": [
+            "100%",
+            "30px"
+        ]
+    },
+    "selector": {
+        "type": "stack_panel",
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "size": [
+            "100%+0px",
+            "100%+100px"
+        ],
+        "layer": 1,
+        "controls": [
+            {
+                "section_toggle_base(0)@pccontrols.section_toggle_base": {}
+            },
+            {
+                "section_toggle_base(1)@pccontrols.section_toggle_base": {}
+            },
+            {
+                "section_toggle_base(2)@pccontrols.section_toggle_base": {}
+            },
+            {
+                "section_toggle_base(3)@pccontrols.section_toggle_base": {}
+            },
+            {
+                "section_toggle_base(4)@pccontrols.section_toggle_base": {}
+            },
+            {
+                "section_toggle_base(5)@pccontrols.section_toggle_base": {}
+            },
+            {
+                "section_toggle_base(6)@pccontrols.section_toggle_base": {}
+            },
+            {
+                "section_toggle_base(7)@pccontrols.section_toggle_base": {}
+            }
+        ]
+    },
+    "simplewindow": {
+        "type": "input_panel",
+        "$WindowContentArea": "netease_editor_template_namespace.panel",
+        "$WindowContentArea|default": "netease_editor_template_namespace.panel",
+        "$contentarea|default": "netease_editor_template_namespace.panel",
+        "$window_title": "window.title",
+        "draggable": "both",
+        "layer": 1,
+        "button_mappings": [
+            {
+                "to_button_id": "#netease_to_button_id",
+                "from_button_id": "button.menu_select",
+                "mapping_type": "pressed"
+            }
+        ],
+        "is_swallow": true,
+        "modal": true,
+        "controls": [
+            {
+                "menubar": {
+                    "type": "panel",
+                    "anchor_from": "top_middle",
+                    "anchor_to": "top_middle",
+                    "size": [
+                        "default",
+                        23.0
+                    ],
+                    "controls": [
+                        {
+                            "topbar": {
+                                "type": "image",
+                                "layer": 1,
+                                "clip_direction": "left",
+                                "clip_ratio": 0.0,
+                                "texture": "textures/ui/StoreTopBar",
+                                "controls": [
+                                    {
+                                        "menubar": {
+                                            "type": "panel",
+                                            "anchor_from": "left_middle",
+                                            "anchor_to": "left_middle",
+                                            "size": [
+                                                77.0,
+                                                "default"
+                                            ],
+                                            "layer": 1,
+                                            "controls": [
+                                                {
+                                                    "padding": {
+                                                        "type": "panel",
+                                                        "anchor_from": "left_middle",
+                                                        "anchor_to": "left_middle",
+                                                        "size": [
+                                                            3.0,
+                                                            19.0
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "panel": {
+                                                        "type": "panel",
+                                                        "anchor_from": "left_middle",
+                                                        "anchor_to": "left_middle",
+                                                        "offset": [
+                                                            3.0,
+                                                            -1.0
+                                                        ],
+                                                        "size": [
+                                                            "0%+16px",
+                                                            "0%+19px"
+                                                        ],
+                                                        "controls": [
+                                                            {
+                                                                "label": {
+                                                                    "type": "label",
+                                                                    "$window_title|default": "normal",
+                                                                    "anchor_from": "left_middle",
+                                                                    "anchor_to": "left_middle",
+                                                                    "offset": [
+                                                                        "100%+0px",
+                                                                        "0%+0px"
+                                                                    ],
+                                                                    "size": [
+                                                                        100.0,
+                                                                        "default"
+                                                                    ],
+                                                                    "color": [
+                                                                        0.2196078431372549,
+                                                                        0.2235294117647059,
+                                                                        0.2274509803921569
+                                                                    ],
+                                                                    "font_type": "default",
+                                                                    "text": "$window_title"
+                                                                }
+                                                            },
+                                                            {
+                                                                "back_button@common_buttons.no_background_content_button": {
+                                                                    "type": "button",
+                                                                    "$back_button_pressed_button_name|default": "#exit_button_clicked",
+                                                                    "$button_binding_condition|default": "none",
+                                                                    "$button_content": "common.back_button_content",
+                                                                    "$button_text": "",
+                                                                    "$button_text_binding_type|default": "none",
+                                                                    "$button_text_grid_collection_name|default": "",
+                                                                    "$button_tts_header|default": "accessibility.button.back",
+                                                                    "$button_type_panel": "common_buttons.form_fitting_button_content_panel",
+                                                                    "variables": [
+                                                                        {
+                                                                            "$size": [
+                                                                                "100%c + 6px",
+                                                                                "100%c + 6px"
+                                                                            ],
+                                                                            "requires": "$touch",
+                                                                            "$button_panel_offset": [
+                                                                                3,
+                                                                                3
+                                                                            ]
+                                                                        },
+                                                                        {
+                                                                            "$size": [
+                                                                                "100%c",
+                                                                                "100%c"
+                                                                            ],
+                                                                            "requires": "(not $touch)"
+                                                                        }
+                                                                    ],
+                                                                    "size": "$size",
+                                                                    "button_mappings": [
+                                                                        {
+                                                                            "to_button_id": "$back_button_pressed_button_name",
+                                                                            "from_button_id": "button.menu_select",
+                                                                            "mapping_type": "pressed"
+                                                                        },
+                                                                        {
+                                                                            "to_button_id": "$back_button_pressed_button_name",
+                                                                            "from_button_id": "button.menu_ok",
+                                                                            "mapping_type": "focused"
+                                                                        }
+                                                                    ],
+                                                                    "bindings": [
+                                                                        {
+                                                                            "binding_name_override": "#visible",
+                                                                            "binding_name": "(not #is_using_gamepad)"
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "padding(0)": {
+                                                        "type": "panel",
+                                                        "anchor_from": "left_middle",
+                                                        "anchor_to": "left_middle",
+                                                        "offset": [
+                                                            19.0,
+                                                            0.0
+                                                        ],
+                                                        "size": [
+                                                            3.0,
+                                                            19.0
+                                                        ]
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "content": {
+                    "type": "image",
+                    "$content_area": "netease_editor_template_namespace.panel",
+                    "$content_area|default": "netease_editor_template_namespace.panel",
+                    "anchor_from": "bottom_middle",
+                    "anchor_to": "bottom_middle",
+                    "size": [
+                        "default",
+                        "100%+-23px"
+                    ],
+                    "layer": 1,
+                    "clip_direction": "left",
+                    "clip_ratio": 0.0,
+                    "nineslice_size": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "controls": [
+                        {
+                            "background": {
+                                "type": "custom",
+                                "renderer": "gradient_renderer",
+                                "layer": -1,
+                                "alpha": 0.66,
+                                "propagate_alpha": true,
+                                "color1": [
+                                    0.07058823529411765,
+                                    0.07450980392156863,
+                                    0.0784313725490196,
+                                    1.0
+                                ],
+                                "color2": [
+                                    0.07058823529411765,
+                                    0.07450980392156863,
+                                    0.0784313725490196,
+                                    1.0
+                                ],
+                                "gradient_direction": "vertical"
+                            }
+                        },
+                        {
+                            "SimpleWindow@$WindowContentArea": {
+                                "size": [
+                                    "default",
+                                    "default"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "border": {
+                    "type": "image",
+                    "layer": 1,
+                    "clip_direction": "left",
+                    "clip_ratio": 0.0,
+                    "texture": "textures/ui/black_border"
+                }
+            }
+        ]
+    },
+    "test": {
+        "type": "screen",
+        "controls": [
+            {
+                "stack_panel": {
+                    "type": "stack_panel",
+                    "offset": [
+                        38.5,
+                        27.0
+                    ],
+                    "size": [
+                        23,
+                        46
+                    ],
+                    "layer": 1,
+                    "orientation": "horizontal",
+                    "controls": [
+                        {
+                            "image": {
+                                "type": "image",
+                                "offset": [
+                                    18.5,
+                                    0.0
+                                ],
+                                "layer": 1,
+                                "texture": "textures/hud/9"
+                            }
+                        },
+                        {
+                            "image(0)": {
+                                "type": "image",
+                                "layer": 1,
+                                "texture": "textures/hud/9"
+                            }
+                        },
+                        {
+                            "image(1)": {
+                                "type": "image",
+                                "layer": 1,
+                                "texture": "textures/hud/9"
+                            }
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}

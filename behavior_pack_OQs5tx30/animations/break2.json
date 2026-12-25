@@ -1,0 +1,18 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.break2": {
+      "animation_length": 15.0,
+      "loop": true,
+      "timeline": {
+        "3.0": "/execute as @s at @s anchored eyes positioned ^ ^-1 ^1 if block ~ ~ ~ stone run setblock ~ ~ ~ air destroy",
+
+        "6.0": "/execute as @s at @s anchored eyes positioned ^ ^ ^1 if block ~ ~ ~ cobblestone run setblock ~ ~ ~ air destroy",
+
+        "9.0": "/execute as @s at @s anchored eyes positioned ^ ^-1 ^2 if block ~ ~ ~ stonebrick run setblock ~ ~ ~ air destroy",
+
+        "12.0": "/execute as @s at @s anchored eyes positioned ^ ^ ^2 if block ~ ~ ~ sandstone run setblock ~ ~ ~ air destroy"
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+// __multiversion__
+// This shader is bound only to the zombie eye render layer.
+precision highp float;
+
+#include "fragmentVersionCentroidUV.h"
+#include "uniformPerFrameConstants.h"
+#include "util.h"
+
+LAYOUT_BINDING(0) uniform sampler2D TEXTURE_0;
+
+const vec2 EYE_TEXEL = vec2(1.0 / 64.0, 1.0 / 32.0);
+const vec3 EYE_COLOR = vec3(0.55, 1.0, 0.28);
+
+float eyeMask(vec2 sampleUv)
+{
+    return texture2D(TEXTURE_0, sampleUv).a;
+}
+
+void main()
+{
+    float core = eyeMask(uv);
+
+    float glow = 0.0;
+    glow += eyeMask(uv + EYE_TEXEL * vec2( 1.0,  0.0)) * 0.22;
+    glow += eyeMask(uv + EYE_TEXEL * vec2(-1.0,  0.0)) * 0.22;
+    glow += eyeMask(uv + EYE_TEXEL * vec2( 0.0,  1.0)) * 0.22;
+    glow += eyeMask(uv + EYE_TEXEL * vec2( 0.0, -1.0)) * 0.22;
+
+    glow += eyeMask(uv + EYE_TEXEL * vec2( 1.0,  1.0)) * 0.14;
+    glow += eyeMask(uv + EYE_TEXEL * vec2(-1.0,  1.0)) * 0.14;
+    glow += eyeMask(uv + EYE_TEXEL * vec2( 1.0, -1.0)) * 0.14;
+    glow += eyeMask(uv + EYE_TEXEL * vec2(-1.0, -1.0)) * 0.14;
+
+    glow += eyeMask(uv + EYE_TEXEL * vec2( 2.0,  0.0)) * 0.10;
+    glow += eyeMask(uv + EYE_TEXEL * vec2(-2.0,  0.0)) * 0.10;
+    glow += eyeMask(uv + EYE_TEXEL * vec2( 0.0,  2.0)) * 0.10;
+    glow += eyeMask(uv + EYE_TEXEL * vec2( 0.0, -2.0)) * 0.10;
+
+    float alpha = clamp(core + glow * 0.65, 0.0, 1.0);
+    if (alpha <= 0.002) {
+        discard;
+    }
+
+    vec3 color = mix(EYE_COLOR * 1.35, vec3(1.0), core);
+    color += EYE_COLOR * glow * 1.75;
+
+    gl_FragColor = vec4(color, alpha);
+}

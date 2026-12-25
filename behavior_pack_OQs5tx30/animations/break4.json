@@ -1,0 +1,18 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.break4": {
+      "animation_length": 2.0,
+      "loop": true,
+      "timeline": {
+        "0.1": "/execute as @s at @s anchored eyes positioned ^ ^-1 ^1 unless block ~ ~ ~ air unless block ~ ~ ~ water unless block ~ ~ ~ lava unless block ~ ~ ~ bedrock unless block ~ ~ ~ obsidian unless block ~ ~ ~ fire unless block ~ ~ ~ end_portal_frame unless block ~ ~ ~ light_block_15 run setblock ~ ~ ~ air destroy",
+
+        "0.5": "/execute as @s at @s anchored eyes positioned ^ ^ ^1 unless block ~ ~ ~ air unless block ~ ~ ~ water unless block ~ ~ ~ lava unless block ~ ~ ~ bedrock unless block ~ ~ ~ obsidian unless block ~ ~ ~ fire unless block ~ ~ ~ end_portal_frame unless block ~ ~ ~ light_block_15 run setblock ~ ~ ~ air destroy",
+
+        "1.1": "/execute as @s at @s anchored eyes positioned ^ ^-1 ^2 unless block ~ ~ ~ air unless block ~ ~ ~ water unless block ~ ~ ~ lava unless block ~ ~ ~ bedrock unless block ~ ~ ~ obsidian unless block ~ ~ ~ fire unless block ~ ~ ~ end_portal_frame unless block ~ ~ ~ light_block_15 run setblock ~ ~ ~ air destroy",
+
+        "1.5": "/execute as @s at @s anchored eyes positioned ^ ^ ^2 unless block ~ ~ ~ air unless block ~ ~ ~ water unless block ~ ~ ~ lava unless block ~ ~ ~ bedrock unless block ~ ~ ~ obsidian unless block ~ ~ ~ fire unless block ~ ~ ~ end_portal_frame unless block ~ ~ ~ light_block_15 run setblock ~ ~ ~ air destroy"
+      }
+    }
+  }
+}
