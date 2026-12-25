@@ -823,6 +823,7 @@ def start_zombie_ai():
 
     _started = True
     setup_objectives()
+    _timers.append(_game_comp.AddRepeatedTimer(1.0, update_early_spawn_rule))
     _timers.append(_game_comp.AddRepeatedTimer(5.0, update_zombie_scores))
     _timers.append(_game_comp.AddRepeatedTimer(10.0, update_blood_moon_state))
     _timers.append(_game_comp.AddRepeatedTimer(15.0, refresh_loaded_zombie_stages))
@@ -831,6 +832,7 @@ def start_zombie_ai():
     _timers.append(_game_comp.AddRepeatedTimer(6.0, update_high_target_builders))
     _timers.append(_game_comp.AddRepeatedTimer(3.0, update_base_raider_targets))
     _game_comp.AddTimer(1.0, initialize_loaded_zombies)
+    update_early_spawn_rule()
     update_zombie_scores()
     update_blood_moon_state()
     print("Zombie100Days staged zombie ai started")
@@ -1181,7 +1183,6 @@ def update_blood_moon_state(timer_id=None):
     if _blood_moon_active and not active:
         _blood_moon_active = False
         run_command('tellraw @a {"rawtext":[{"text":"\u00a7c\u00a7l\u8840\u6708\u6d88\u9000\uff0c\u4f46\u5371\u9669\u8fd8\u672a\u7ed3\u675f\u3002\u00a7r"}]}')
-        run_command("effect @a[tag=moon] clear")
         run_command("tag @a remove bloodmoon")
         run_command("tag @a remove moon")
 
@@ -1195,18 +1196,20 @@ def update_early_night_spawn(timer_id=None):
     spawn_horde_for_all_players(day, 1, get_spawn_radius(day), None)
 
 
-def update_stage_spawn_pressure(timer_id=None):
+def update_early_spawn_rule(timer_id=None):
+    """第 1~3 天关闭自然刷怪，第 4 天恢复。指令没有执行成功时，下一秒会再试。"""
     global _no_spawn_spawnrule_off
     day = get_real_game_day()
-    time_of_day = get_time_of_day()
-
     if day <= 3:
-        if not _no_spawn_spawnrule_off:
-            run_command("gamerule doMobSpawning false")
+        if not _no_spawn_spawnrule_off and run_command("gamerule doMobSpawning false"):
             _no_spawn_spawnrule_off = True
-    elif _no_spawn_spawnrule_off:
-        run_command("gamerule doMobSpawning true")
+    elif _no_spawn_spawnrule_off and run_command("gamerule doMobSpawning true"):
         _no_spawn_spawnrule_off = False
+
+
+def update_stage_spawn_pressure(timer_id=None):
+    day = get_real_game_day()
+    time_of_day = get_time_of_day()
 
     maybe_trigger_fixed_horde(day, time_of_day)
 
