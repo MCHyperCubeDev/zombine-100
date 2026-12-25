@@ -87,3 +87,10 @@
 - 血月结束时不再执行 `effect @a[tag=moon] clear`。模组没有给玩家加过血月效果，该指令只会清掉玩家自己的药水效果。
 - 修改文件：`ZombieAI.py`。
 - 验证（手机实机，新存档）：第 1 天前 31 秒自然刷怪保持关闭、僵尸为 0；第 4 天自然刷怪恢复；第 8 天血月正常触发和结束，玩家的夜视与抗性效果保留。
+
+### 2026-12-25 — 修复平台机审错误（错误码 40、33、18）
+
+- 错误码 40：去掉 `zombie_compat.json`、`sound_definitions.json`、`languages.json` 文件头的 UTF-8 BOM，内容不变。以后保存 JSON 请用不带 BOM 的 UTF-8。
+- 错误码 33：`woodbreak.ogg` 标称码率由 350 kbps 重新编码为 128 kbps，时长和声道不变。
+- 错误码 18：`ui/hud.py` 不再直接导入 `client.ui.viewBinder`，改用官方接口 `clientApi.GetViewBinderCls()`。
+- 验证（手机实机）：天数 HUD 正常显示，按钮绑定注册成功；尚未重新提交平台机审。

@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 import client.extraClientApi as clientApi
-from client.ui.viewBinder import ViewBinder
 
 
+ViewBinder = clientApi.GetViewBinderCls()
 ScreenNode = clientApi.GetScreenNodeCls()
 
 
