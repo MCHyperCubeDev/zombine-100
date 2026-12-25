@@ -57,6 +57,18 @@
 
 脚本依赖网易 ModSDK，国际版基岩版无法运行脚本部分。脚本通过指令控制僵尸，并会在第 1–3 天临时关闭 `doMobSpawning`，期间其他生物也不会自然生成。
 
+## 提审前自检
+
+需要 Python 3.7 以上，在仓库目录运行：
+
+```bash
+python tools/check_pack.py
+```
+
+没有错误时，会在 `dist/zombie-100-days.zip` 生成只含行为包和资源包的压缩包；有错误时列出文件和原因，不生成压缩包。只检查不打包可加 `--no-zip`。
+
+检查内容：JSON 格式与 BOM（错误码 40）、音频码率（错误码 33）、引擎模块的导入方式（错误码 18）、中文路径、多余文件、`manifest.json` 的 uuid。平台的完整规则没有公开，自检通过不代表机审一定通过。
+
 ## 目录结构
 
 ```text
@@ -72,6 +84,7 @@ behavior_pack_OQs5tx30/            行为包
   animations/、animation_controllers/
   loot_tables/、spawn_rules/、items/
 resource_pack_yEArt956/            资源包：模型、贴图、动画、音效、界面
+tools/check_pack.py                提审前自检与打包
 AGENTS.md                          开发记录
 ```
 
