@@ -1948,7 +1948,7 @@ def get_elite_chance(day):
 
 def is_blood_moon_night():
     passed_time = get_passed_game_time()
-    day = int(passed_time / 24000)
+    day = int(passed_time / 24000) + 1  # 与屏幕显示的天数一致，从第 1 天开始
     time_of_day = passed_time % 24000
     return day >= 4 and day % 8 == 0 and 12000 <= time_of_day < 23000
 
